@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieBot 🎬</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-shadow: 2px 2px 15px rgba(0,0,0,0.7);
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #cfd8dc;
+      margin-bottom: 50px;
+    }
+
+    /* Movie icon in center */
+    .movie-icon {
+      font-size: 6rem;
+      margin-bottom: 30px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* Soft glow for corner chat */
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(30,136,229,0.4) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Dialogflow chat colors */
+    df-messenger {
+      --df-messenger-bot-message: #1e88e5;
+      --df-messenger-user-message: #4fc3f7;
+      --df-messenger-chat-background-color: #263238;
+      --df-messenger-font-color: #ffffff;
+      --df-messenger-button-titlebar-color: #1565c0;
+      --df-messenger-send-icon: #1e88e5;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 500px) {
+      h1 { font-size: 2rem; }
+      p { font-size: 1rem; }
+      .movie-icon { font-size: 4rem; }
+    }
+  </style>
+
+  <!-- Dialogflow Messenger -->
+  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+</head>
+<body>
+  <h1> MovieBot </h1>
+  <p>Ask me anything about movies and I’ll help you out!</p>
+  <div class="movie-icon">🍿</div>
+
+  <df-messenger
+    intent="WELCOME"
+    chat-title="MovieBot"
+    agent-id="03830ec6-b545-44e0-8e4e-ca278f3aa80c"
+    language-code="en"
+  ></df-messenger>
+</body>
+</html>
